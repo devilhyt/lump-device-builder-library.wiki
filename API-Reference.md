@@ -27,8 +27,7 @@ LumpDevice<T>::LumpDevice(
     uint8_t numModes,
     uint8_t view        = LUMP_VIEW_ALL,
     uint32_t fwVersion  = 10000000,
-    uint32_t hwVersion  = 10000000,
-    bool detectHostType = true
+    uint32_t hwVersion  = 10000000
 );
 ```
 
@@ -57,8 +56,6 @@ LumpDevice<T>::LumpDevice(
   - `hwVersion`: Hardware version (default: `10000000`).
     - Valid range: `[10000000..99999999]`.
     - The value `10000000` represents v1.0.00.0000.
-  - `detectHostType`: Whether to enable automatic host type detection (default: `true`).
-    - Set to `false` if handshake consistently fails.
 
 ### Member functions
 
@@ -484,4 +481,12 @@ Shows all modes in view and data log.
 
 ```cpp
 #define LUMP_VIEW_ALL 255
+```
+
+## LUMP_HOST_DETECT_OFF
+
+Disables automatic host type detection.
+
+```cpp
+#define LUMP_HOST_DETECT_OFF
 ```
